@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Sama Soliman | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #faf7f2;
+      color: #2b2b2b;
+      line-height: 1.7;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== Stars ===== */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(201, 123, 99, 0.35);
+      animation: float 10s linear infinite;
+    }
+
+    .star:nth-child(1) {
+      top: 10%;
+      left: 20%;
+    }
+
+    .star:nth-child(2) {
+      top: 40%;
+      left: 70%;
+      animation-delay: 2s;
+    }
+
+    .star:nth-child(3) {
+      top: 70%;
+      left: 40%;
+      animation-delay: 4s;
+    }
+
+    .star:nth-child(4) {
+      top: 80%;
+      left: 80%;
+      animation-delay: 6s;
+    }
+
+    .star:nth-child(5) {
+      top: 30%;
+      left: 10%;
+      animation-delay: 8s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+        opacity: .2;
+      }
+
+      50% {
+        transform: translateY(-25px);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: .2;
+      }
+    }
+
+    /* ===== Header ===== */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 123, 99, 0.1);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #c97b63;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      transition: color 0.3s;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: #c97b63;
+    }
+
+    /* ===== Mobile Menu Button ===== */
+    .menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1001;
+      padding: 4px;
+    }
+
+    .menu-btn span {
+      width: 25px;
+      height: 3px;
+      border-radius: 20px;
+      background: #2b2b2b;
+      transition: 0.3s;
+      display: block;
+    }
+
+    /* ===== Mobile Menu Overlay ===== */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, .98);
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      transform: translateX(-100%);
+      transition: transform .4s ease, opacity .4s ease;
+      opacity: 0;
+    }
+
+    .mobile-menu.active {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .mobile-menu a {
+      font-size: 1.4rem;
+      font-weight: 600;
+      transition: color 0.3s;
+      color: #2b2b2b;
+    }
+
+    .mobile-menu a:hover {
+      color: #c97b63;
+    }
+
+    .close-menu {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      font-size: 2.2rem;
+      cursor: pointer;
+      color: #c97b63;
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(201, 123, 99, 0.1);
+    }
+
+    /* ===== General Layout ===== */
+    section {
+      padding: 90px 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 24px 70px;
+      background: linear-gradient(135deg, #fff7f1 0%, #f7ebe2 100%);
+    }
+
+    .hero-content {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(201, 123, 99, .12);
+      color: #c97b63;
+      font-size: .85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hero-text span {
+      color: #c97b63;
+    }
+
+    .hero-text p {
+      color: #5f5f5f;
+      margin-bottom: 28px;
+      max-width: 500px;
+      font-size: clamp(0.88rem, 1.5vw, 1rem);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: inline-block;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .primary {
+      background: #c97b63;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(201, 123, 99, 0.3);
+    }
+
+    .secondary {
+      border: 1.5px solid rgba(201, 123, 99, 0.3);
+      background: white;
+    }
+
+    .secondary:hover {
+      border-color: #c97b63;
+      color: #c97b63;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(201, 123, 99, 0.14);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 16px;
+      color: #c97b63;
+      font-size: 1rem;
+    }
+
+    .info-item {
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(201, 123, 99, .1);
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* ===== Section Title ===== */
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #7a7a7a;
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    /* ===== Cards ===== */
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(201, 123, 99, 0.12);
+      border-radius: 20px;
+      padding: 26px;
+      transition: transform 0.3s, border-color 0.3s;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(201, 123, 99, 0.3);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #c97b63;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      color: #5f5f5f;
+      line-height: 1.9;
+      font-size: 0.92rem;
+    }
+
+    /* ===== Slider / Grid ===== */
+    .slider-wrapper {
+      position: relative;
+    }
+
+    /* Desktop: grid layout */
+    .slider {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    /* ===== Project Cards ===== */
+    .project-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(201, 123, 99, 0.12);
+      border-radius: 20px;
+      padding: 28px;
+      transition: transform 0.3s, border-color 0.3s;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201, 123, 99, 0.35);
+    }
+
+    .project-details {
+      margin-top: 16px;
+      padding-top: 0;
+      overflow: hidden;
+      transition: max-height 0.36s ease;
+      position: relative;
+    }
+
+    /* Collapsed preview fade — smooth gradient over bottom of visible text */
+    .project-details.collapsed::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 40px;
+      pointer-events: none;
+      background: linear-gradient(transparent, rgba(255, 255, 255, 0.92));
+    }
+
+    .project-details.open {
+      max-height: 2000px;
+    }
+
+    .read-more {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 14px;
+      background: transparent;
+      border: 1px solid rgba(201, 123, 99, 0.18);
+      color: #c97b63;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: opacity .25s ease, transform .12s ease, background .18s ease;
+      z-index: 6;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .read-more:hover {
+      transform: translateY(-1px);
+      background: transparent;
+      border-color: rgba(201, 123, 99, 0.38);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .project-details-container {
+      margin-top: 12px;
+    }
+
+    /* Ensure the read-more container sits at the bottom of the card on desktop */
+    @media (min-width: 769px) {
+      .project-details-container {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: auto;
+      }
+
+      .read-more {
+        align-self: flex-end;
+      }
+    }
+
+    /* Desktop: unify vertical spacing inside project cards
+       - remove bottom margins from common preceding blocks
+       - set a uniform gap before any .section-label
+       - keep a slightly smaller gap for the first label under the card header */
+    @media (min-width: 769px) {
+
+      .project-card ul,
+      .project-card p,
+      .project-card .industry-tag,
+      .project-details ul {
+        margin-bottom: 0;
+      }
+
+      .project-card .section-label,
+      .project-details .section-label {
+        margin-top: 18px;
+      }
+
+      /* If a label appears directly after the card title (or after the industry tag), keep it tighter */
+      .project-card h3+.section-label,
+      .project-card h3+.industry-tag+.section-label {
+        margin-top: 12px;
+      }
+    }
+
+    /* Reset for mobile (container removed on mobile anyway) */
+    @media (max-width: 768px) {
+      .project-card {
+        padding-bottom: 28px;
+      }
+
+      .project-details-container {
+        position: static;
+      }
+    }
+
+    .project-card h3 {
+      color: #c97b63;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .industry-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.8rem;
+      color: #9f5b47;
+      background: rgba(201, 123, 99, 0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      font-weight: 500;
+      max-width: fit-content;
+    }
+
+    .section-label {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #2b2b2b;
+      margin-bottom: 5px;
+      display: block;
+      margin-top: 12px;
+    }
+
+    .project-card ul {
+      padding-left: 18px;
+      color: #5f5f5f;
+      margin-bottom: 10px;
+    }
+
+    .project-card ul li {
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* ===== Skills ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .skill {
+      background: rgba(201, 123, 99, 0.12);
+      color: #9f5b47;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 500;
+    }
+
+    /* ===== Contact ===== */
+    .contact-box {
+      background: white;
+      border-radius: 28px;
+      padding: 60px 40px;
+      border: 1px solid rgba(201, 123, 99, 0.12);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact-links {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .contact-links a {
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: rgba(201, 123, 99, .1);
+      color: #c97b63;
+      font-weight: 600;
+      transition: transform 0.3s, background 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .contact-links a:hover {
+      transform: translateY(-3px);
+      background: rgba(201, 123, 99, 0.2);
+    }
+
+    footer {
+      padding: 28px;
+      text-align: center;
+      color: #7a7a7a;
+      font-size: 0.9rem;
+    }
+
+    /* ===== Floating Buttons ===== */
+    .whatsapp-btn,
+    .top-btn {
+      position: fixed;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+      z-index: 999;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s;
+    }
+
+    .whatsapp-btn {
+      left: 18px;
+      bottom: 18px;
+      background: #25D366;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .top-btn {
+      right: 18px;
+      bottom: 18px;
+      background: #c97b63;
+    }
+
+    .top-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* ===== Popup ===== */
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .55);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .popup.active {
+      display: flex;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 35px 28px;
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      position: relative;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .popup-content h3 {
+      color: #c97b63;
+      margin-bottom: 18px;
+      font-size: 1.2rem;
+      padding-right: 36px;
+    }
+
+    .popup-content p {
+      color: #5f5f5f;
+      line-height: 1.9;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .popup-content .industry-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: #9f5b47;
+      background: rgba(201, 123, 99, 0.1);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .popup-content .section-label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #2b2b2b;
+      margin-bottom: 6px;
+      display: block;
+      margin-top: 14px;
+    }
+
+    .popup-content ul {
+      padding-left: 20px;
+      color: #5f5f5f;
+      margin-bottom: 14px;
+    }
+
+    .popup-content ul li {
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .close-popup {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      font-size: 1.7rem;
+      cursor: pointer;
+      color: #c97b63;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(201, 123, 99, 0.1);
+      transition: 0.3s;
+    }
+
+    .close-popup:hover {
+      background: rgba(201, 123, 99, 0.2);
+      transform: rotate(90deg);
+    }
+
+    /* ===== Slider Dots ===== */
+    .slider-dots {
+      display: none;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(201, 123, 99, 0.3);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .slider-dot.active {
+      background: #c97b63;
+      width: 22px;
+      border-radius: 4px;
+    }
+
+    /* ============================================================
+       TABLET (769px – 1024px)
+    ============================================================ */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a {
+        font-size: 0.85rem;
+      }
+
+      .hero {
+        padding: 110px 20px 60px;
+      }
+
+      .hero-content {
+        gap: 30px;
+      }
+
+      .hero-text h1 {
+        font-size: 2.6rem;
+      }
+
+      .slider {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      section {
+        padding: 70px 20px;
+      }
+
+      .contact-box {
+        padding: 50px 30px;
+      }
+    }
+
+    /* ============================================================
+       MOBILE (≤ 768px)
+    ============================================================ */
+    @media (max-width: 768px) {
+
+      /* Nav */
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: flex;
+      }
+
+      nav {
+        padding: 14px 18px;
+      }
+
+      /* Sections */
+      section {
+        padding: 70px 16px;
+      }
+
+      .hero {
+        padding: 100px 16px 60px;
+        min-height: 100svh;
+      }
+
+      /* Hero: stack vertically */
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+      }
+
+      .hero-text p {
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .hero-badge {
+        font-size: 0.8rem;
+        padding: 7px 13px;
+      }
+
+      /* Hero card */
+      .hero-card {
+        padding: 24px 20px;
+      }
+
+      .info-item {
+        padding: 11px 14px;
+        font-size: 0.87rem;
+      }
+
+      /* Section title */
+      .section-title {
+        margin-bottom: 32px;
+      }
+
+      .section-title h2 {
+        font-size: 1.75rem;
+      }
+
+      /* Sliders → horizontal scroll */
+      .slider {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 14px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        grid-template-columns: unset;
+      }
+
+      .slider::-webkit-scrollbar {
+        display: none;
+      }
+
+      .slider>.card {
+        min-width: calc(100vw - 52px);
+        flex: 0 0 calc(100vw - 52px);
+        scroll-snap-align: center;
+        touch-action: pan-x;
+      }
+
+      /* Projects grid → horizontal scroll */
+      .projects-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 14px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        grid-template-columns: unset;
+      }
+
+      .projects-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .project-card {
+        min-width: calc(100vw - 52px);
+        flex: 0 0 calc(100vw - 52px);
+        scroll-snap-align: center;
+        touch-action: pan-x;
+      }
+
+      /* Skills */
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Dots visible on mobile */
+      .slider-dots {
+        display: flex;
+      }
+
+      /* Buttons full-width on small screens */
+      .buttons {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+        padding: 13px 20px;
+      }
+
+      /* Contact */
+      .contact-box {
+        padding: 40px 20px;
+      }
+
+      .contact-links a {
+        font-size: 0.9rem;
+        padding: 11px 18px;
+      }
+
+      /* Floating buttons */
+      .whatsapp-btn,
+      .top-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+      }
+
+      .whatsapp-btn {
+        left: 14px;
+        bottom: 14px;
+      }
+
+      .top-btn {
+        right: 14px;
+        bottom: 14px;
+      }
+
+      /* Popup */
+      .popup {
+        padding: 12px;
+        align-items: center;
+      }
+
+      .popup-content {
+        padding: 28px 20px;
+        max-height: 85vh;
+        border-radius: 22px;
+      }
+
+      .popup-content h3 {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* ===== Portfolio Section ===== */
+
+    /* Mobile: horizontal slider */
+    @media (max-width: 768px) {
+      .portfolio-grid {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 14px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .portfolio-grid::-webkit-scrollbar { display: none; }
+
+      .portfolio-item {
+        min-width: calc(100vw - 52px);
+        flex: 0 0 calc(100vw - 52px);
+        scroll-snap-align: center;
+        touch-action: pan-x;
+        display: flex;
+        flex-direction: column;
+        background: rgba(255,255,255,0.88);
+        border: 1px solid rgba(201,123,99,0.12);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 18px 50px rgba(0,0,0,0.10);
+      }
+
+      /* On mobile, media fills the top of the card at its natural ratio */
+      .portfolio-media {
+        width: 100%;
+        height: auto;
+        flex-shrink: 0;
+      }
+
+      /* drive-wrapper on mobile: aspect-ratio drives height, no black bars */
+      .drive-wrapper {
+        position: relative;
+        width: 100%;
+      }
+
+      .portfolio-item[data-ratio="vertical"] .drive-wrapper {
+        aspect-ratio: 9 / 16;
+      }
+      .portfolio-item[data-ratio="square"] .drive-wrapper {
+        aspect-ratio: 1 / 1;
+      }
+      .portfolio-item[data-ratio="landscape"] .drive-wrapper {
+        aspect-ratio: 16 / 9;
+      }
+
+      .drive-wrapper iframe {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        border: 0;
+      }
+
+      .portfolio-copy {
+        padding: 20px 18px;
+      }
+    }
+
+    /* Desktop: stacked column layout, media on top */
+    @media (min-width: 769px) {
+      .portfolio-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .portfolio-item {
+        background: rgba(255,255,255,0.88);
+        border: 1px solid rgba(201,123,99,0.12);
+        border-radius: 20px;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 18px 50px rgba(0,0,0,0.10);
+        transition: transform 0.3s, border-color 0.3s;
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+      }
+
+      .portfolio-item:hover {
+        transform: translateY(-5px);
+        border-color: rgba(201,123,99,0.30);
+      }
+
+      /* media cell: natural width based on video aspect ratio, max 40% of card */
+      .portfolio-media {
+        flex: 0 0 auto;
+        /* For vertical (9:16): if we want height ~480px → width = 270px */
+        /* We use a fixed height approach: set the card min-height then let ratio do the rest */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f0e8e2;
+        overflow: hidden;
+        align-self: stretch;
+      }
+
+      /* drive-wrapper fills its container and uses the ratio */
+      .portfolio-media .drive-wrapper {
+        height: 100%;
+        width: auto;
+      }
+
+      /* For vertical videos: drive-wrapper width = height * (9/16) */
+      .portfolio-item[data-ratio="vertical"] .portfolio-media {
+        flex: 0 0 auto;
+        width: auto;
+      }
+      .portfolio-item[data-ratio="vertical"] .drive-wrapper {
+        aspect-ratio: 9 / 16;
+        height: 420px;
+        width: auto;
+      }
+
+      /* For square videos */
+      .portfolio-item[data-ratio="square"] .portfolio-media {
+        flex: 0 0 auto;
+        width: auto;
+      }
+      .portfolio-item[data-ratio="square"] .drive-wrapper {
+        aspect-ratio: 1 / 1;
+        height: 420px;
+        width: auto;
+      }
+
+      /* For landscape videos */
+      .portfolio-item[data-ratio="landscape"] .portfolio-media {
+        flex: 0 0 auto;
+        width: auto;
+      }
+      .portfolio-item[data-ratio="landscape"] .drive-wrapper {
+        aspect-ratio: 16 / 9;
+        width: 480px;
+        height: auto;
+      }
+
+      /* copy cell fills remaining width */
+      .portfolio-copy {
+        flex: 1;
+        padding: 32px 34px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+      }
+    }
+
+    /* ---- drive-wrapper: common iframe fill ---- */
+    .drive-wrapper {
+      position: relative;
+    }
+
+    .drive-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* Invisible overlay — blocks the Drive external-link arrow */
+    .drive-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: transparent;
+      cursor: default;
+      pointer-events: all;
+    }
+
+    /* Common copy styles */
+    .portfolio-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .portfolio-copy .portfolio-brand {
+      font-size: 0.8rem;
+      color: #9f5b47;
+      background: rgba(201, 123, 99, 0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+      display: inline-block;
+      align-self: flex-start;
+    }
+
+    .portfolio-copy h3 {
+      color: #c97b63;
+      font-size: 1.1rem;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .portfolio-copy .portfolio-caption {
+      color: #5f5f5f;
+      font-size: 0.88rem;
+      line-height: 1.85;
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    .portfolio-copy .portfolio-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .portfolio-copy .portfolio-tag {
+      font-size: 0.78rem;
+      background: rgba(201, 123, 99, 0.08);
+      color: #9f5b47;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      border: 1px solid rgba(201, 123, 99, 0.14);
+    }
+
+    /* ============================================================
+       SMALL MOBILE (≤ 390px)
+    ============================================================ */
+    @media (max-width: 390px) {
+      .hero-text h1 {
+        font-size: 1.75rem;
+      }
+
+      .section-title h2 {
+        font-size: 1.5rem;
+      }
+
+      .logo {
+        font-size: 1.1rem;
+      }
+
+      .slider>.card,
+      .project-card {
+        min-width: calc(100vw - 40px);
+        flex: 0 0 calc(100vw - 40px);
+      }
+
+      section {
+        padding: 60px 14px;
+      }
+
+      .hero {
+        padding: 90px 14px 55px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="stars">
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <span class="close-popup" onclick="closePopup()">×</span>
+      <h3 id="popupTitle"></h3>
+      <div id="popupBody"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="close-menu" onclick="closeMenu()">×</div>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#experience" onclick="closeMenu()">Experience</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Sama Soliman</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#projects">Projects</a>
+          <a href="#services">Services</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="menu-btn" onclick="openMenu()" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">Digital Marketing • Content Creation • Social Media</div>
+        <h1>Creating Marketing <span>That Connects</span></h1>
+        <p>Passionate marketer focused on content creation, social media strategy, audience engagement, and building
+          strong brand experiences through creative communication.</p>
+        <div class="buttons">
+          <a href="#contact" class="btn primary">Let's Work Together</a>
+          <a href="https://www.linkedin.com/in/samasoliman/" target="_blank" rel="noopener" class="btn secondary">View
+            LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Quick Info</h3>
+        <div class="info-item"><strong>Role:</strong> Digital Marketing Specialist</div>
+        <div class="info-item"><strong>Focus:</strong> Branding • Content • Strategy</div>
+        <div class="info-item"><strong>Skills:</strong> Social Media • Content Writing</div>
+        <div class="info-item"><strong>Languages:</strong> Arabic • English</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>About Me</h2>
+        <p>Creative marketer passionate about storytelling, branding, audience psychology, and building engaging digital
+          experiences.</p>
+      </div>
+      <div class="slider-wrapper">
+        <div class="slider" id="about-slider">
+          <div class="card" data-title="Creative Thinking"
+            data-content="I focus on building creative content strategies that help brands communicate clearly with their audience while increasing engagement and visibility across different social media platforms.">
+            <h3>Creative Thinking</h3>
+            <p>I focus on building creative content strategies that help brands communicate clearly with their audience
+              while increasing engagement and visibility across different social media platforms.</p>
+          </div>
+          <div class="card" data-title="Education"
+            data-content="Bachelor's Degree in Commerce from Suez Canal University with a Very Good grade, graduated in 2025.">
+            <h3>Education</h3>
+            <p>Bachelor's Degree in Commerce from Suez Canal University with a Very Good grade, graduated in 2025.</p>
+          </div>
+          <div class="card" data-title="Marketing Vision"
+            data-content="Passionate about understanding audience behavior, creating attractive campaigns, and developing modern social media experiences that leave a strong impression.">
+            <h3>Marketing Vision</h3>
+            <p>Passionate about understanding audience behavior, creating attractive campaigns, and developing modern
+              social media experiences that leave a strong impression.</p>
+          </div>
+        </div>
+        <div class="slider-dots" id="about-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-title">
+        <h2>Portfolio</h2>
+        <p>Real content produced for clients — ads, captions, and creative copy in action.</p>
+      </div>
+      <div class="portfolio-grid">
+
+        <!-- Project 1: HK10 PRO PLUS -->
+        <div class="portfolio-item" data-ratio="vertical">
+          <div class="portfolio-media">
+            <div class="drive-wrapper">
+              <iframe
+                src="https://drive.google.com/file/d/17lVMGeGTPjdWXZE40patuF5Wzw6NP-D7/preview"
+                allow="autoplay"
+                title="HK10 PRO PLUS Ad Video">
+              </iframe>
+            </div>
+            <div class="drive-overlay"></div>
+          </div>
+          <div class="portfolio-copy">
+            <span class="portfolio-brand">Flash Mobile Store</span>
+            <h3>HK10 PRO PLUS — Product Launch Ad</h3>
+            <p class="portfolio-caption">⚡HK10 PRO PLUS ⚡ Avilable now at flash store
+control your day with your hands
+visit our website https://www.flashmobile.shop/
+📍 الإسماعيلية – الشارع التجاري – بجانب عطارة الأزهر
+📞 01098204009</p>
+            <div class="portfolio-meta">
+              <span class="portfolio-tag">Product Launch</span>
+              <span class="portfolio-tag">Social Media Ad</span>
+              <span class="portfolio-tag">Consumer Electronics</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: SODO SD-1003 -->
+        <div class="portfolio-item" data-ratio="vertical">
+          <div class="portfolio-media">
+            <div class="drive-wrapper">
+              <iframe
+                src="https://drive.google.com/file/d/1SnvGfOMvJ6lIyVG5HppwKX_xHVschZNa/preview"
+                allow="autoplay"
+                title="SODO SD-1003 Ad Video">
+              </iframe>
+            </div>
+            <div class="drive-overlay"></div>
+          </div>
+          <div class="portfolio-copy">
+            <span class="portfolio-brand">Flash Mobile Store</span>
+            <h3>SODO SD-1003 — Winter Seasonal Ad</h3>
+            <p class="portfolio-caption">حاجه تدفيك في برد الشتا وتفصلك عن العالم ⛈️❄️
+➡️ SODO SD-1003
+بصوت أنقى وراحة أكتر…
+متاحة دلوقتي في Flash.
+visit our website https://www.flashmobile.shop/
+📍 الإسماعيلية – الشارع التجاري – بجانب عطارة الأزهر
+📞 01098204009</p>
+            <div class="portfolio-meta">
+              <span class="portfolio-tag">Seasonal Campaign</span>
+              <span class="portfolio-tag">Arabic Copywriting</span>
+              <span class="portfolio-tag">Headphones</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Joyroom Power Banks -->
+        <div class="portfolio-item" data-ratio="square">
+          <div class="portfolio-media">
+            <div class="drive-wrapper">
+              <iframe
+                src="https://drive.google.com/file/d/1FFJTDBsCoV1XZOeYVKG6fFXCLlnV47Gu/preview"
+                allow="autoplay"
+                title="Joyroom Power Banks Ad Video">
+              </iframe>
+            </div>
+            <div class="drive-overlay"></div>
+          </div>
+          <div class="portfolio-copy">
+            <span class="portfolio-brand">Flash Mobile Store</span>
+            <h3>Joyroom Power Banks — Awareness Ad</h3>
+            <p class="portfolio-caption">حد معاه شاحن ؟
+بتسال السؤل دا كام مره في اليوم
+بتعد طول اليوم برا يبقا لازم معاك باور بانك
+
+joyroom power banks
+شحن سريع يحافظ على الموبايل والبطارية
+شاشة LED توضح نسبة الشحن بكل دقة
+تصميم أنيق وخفيف تقدر تشيله في أي مكان
+
+AVILABLE NOW IN OUR STORE
+contact us ( 01098204009 )
+#flashaccesories #powerbank #joyroom</p>
+            <div class="portfolio-meta">
+              <span class="portfolio-tag">Awareness Ad</span>
+              <span class="portfolio-tag">Arabic Copywriting</span>
+              <span class="portfolio-tag">Accessories</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="slider-dots" id="portfolio-dots"></div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-title">
+        <h2>Projects & Campaigns</h2>
+        <p>Creative campaigns and content strategies showcasing social media marketing and content creation skills.</p>
+      </div>
+      <div class="slider-wrapper">
+        <div class="projects-grid" id="projects-slider">
+
+          <div class="project-card" data-title="Fashion Brand — Digital Marketing Strategy"
+            data-industry="Fashion & Apparel"
+            data-content='<span class="industry-tag">Fashion & Apparel</span><span class="section-label">Objective:</span><ul><li>Build a strong and recognizable brand identity</li><li>Increase sales and online visibility</li><li>Launch a fully functional e-commerce experience</li><li>Position the local brand beside international fashion names</li></ul><span class="section-label">Target Audience:</span><ul><li>Teen Boys (14–18)</li><li>Young Men (19–25)</li><li>Mature Youth (25–30)</li></ul><span class="section-label">Content Strategy:</span><ul><li>Fashion Reels & styling content</li><li>Mix & Match outfit ideas</li><li>Behind-the-scenes videos</li><li>Influencer collaborations</li><li>TikTok & Instagram trend-focused content</li></ul><span class="section-label">Paid Campaigns:</span><ul><li>Brand Awareness Campaigns</li><li>Website Traffic Campaigns</li><li>Conversion Campaigns</li></ul>'>
+            <h3>Fashion Brand</h3>
+            <span class="industry-tag">Fashion & Apparel</span>
+            <span class="section-label">Objective:</span>
+            <ul>
+              <li>Build a strong and recognizable brand identity</li>
+              <li>Increase sales and online visibility</li>
+              <li>Launch a fully functional e-commerce experience</li>
+              <li>Position the local brand beside international fashion names</li>
+            </ul>
+            <span class="section-label">Target Audience:</span>
+            <ul>
+              <li>Teen Boys (14–18)</li>
+              <li>Young Men (19–25)</li>
+              <li>Mature Youth (25–30)</li>
+            </ul>
+          </div>
+
+          <div class="project-card" data-title="Online Education Platform — Social Media Strategy"
+            data-industry="EdTech & Online Learning"
+            data-content='<span class="industry-tag">EdTech & Online Learning</span><span class="section-label">Target Audience:</span><ul><li>University students & fresh graduates</li><li>Business owners</li><li>Career shifters</li><li>Stay-at-home parents & remote work seekers</li></ul><span class="section-label">Creative Concepts:</span><ul><li>Emotional transformation reels</li><li>Problem-solution static posts</li><li>Cinematic storytelling videos</li><li>Educational marketing content</li></ul><span class="section-label">Content Types:</span><ul><li>Promotional Reels</li><li>Educational Carousels</li><li>Interactive Stories</li><li>Community-building content</li></ul><span class="section-label">Platforms:</span><ul><li>Instagram • TikTok • Facebook • LinkedIn</li></ul>'>
+            <h3>Online Education Platform</h3>
+            <span class="industry-tag">EdTech & Online Learning</span>
+            <span class="section-label">Target Audience:</span>
+            <ul>
+              <li>University students & fresh graduates</li>
+              <li>Business owners & career shifters</li>
+              <li>Stay-at-home parents & remote work seekers</li>
+            </ul>
+            <span class="section-label">Creative Concepts:</span>
+            <ul>
+              <li>Emotional transformation reels</li>
+              <li>Problem-solution static posts</li>
+              <li>Cinematic storytelling videos</li>
+            </ul>
+          </div>
+
+          <div class="project-card" data-title="Marketing Agency — Creative Video Concepts"
+            data-industry="Marketing & Creative Agency"
+            data-content='<span class="industry-tag">Marketing & Creative Agency</span><span class="section-label">Video Idea 1 — Therapy Session Concept:</span><ul><li>Business owner speaking emotionally about marketing struggles</li><li>Therapist translates emotional problems into marketing issues</li><li>Focus on reach, engagement, targeting, and content strategy</li></ul><span class="section-label">Video Idea 2 — Chaos Marketing Concept:</span><ul><li>Fast-paced cinematic visuals representing digital chaos</li><li>Attention-grabbing editing style with glitch effects</li><li>Final reveal: "Attention is the strongest weapon in marketing."</li></ul><span class="section-label">Tone:</span><ul><li>Cinematic • Modern • Suspenseful • Creative storytelling</li></ul>'>
+            <h3>Marketing Agency</h3>
+            <span class="industry-tag">Marketing & Creative Agency</span>
+            <span class="section-label">Video Idea 1 — Therapy Session:</span>
+            <ul>
+              <li>Business owner speaks emotionally about marketing struggles</li>
+              <li>Therapist translates feelings into marketing problems</li>
+            </ul>
+            <span class="section-label">Video Idea 2 — Chaos Marketing:</span>
+            <ul>
+              <li>Fast-paced cinematic visuals with glitch effects</li>
+              <li>Final reveal: "Attention is the strongest weapon in marketing."</li>
+            </ul>
+          </div>
+
+          <div class="project-card" data-title="Phone Accessories Retail — Social Media Content Plan"
+            data-industry="Retail & Consumer Electronics"
+            data-content='<span class="industry-tag">Retail & Consumer Electronics</span><span class="section-label">Content Types:</span><ul><li>Fast-paced Reels & product showcases</li><li>Trend-based TikToks & unboxing videos</li><li>Educational mobile tips</li></ul><span class="section-label">Weekly Content Ideas:</span><ul><li>Phone repair myth-busting videos</li><li>Power bank & charger promotions</li><li>Phone stand lifestyle reels</li><li>Original vs fake accessories carousel</li><li>Keyboard & gaming accessories showcase</li></ul><span class="section-label">Visual Direction:</span><ul><li>Energetic editing • Modern lighting</li><li>Fast transitions • Street-style product shots</li></ul><span class="section-label">Platforms:</span><ul><li>Instagram Reels • TikTok • Facebook Posts & Stories</li></ul>'>
+            <h3>Phone Accessories Retail</h3>
+            <span class="industry-tag">Retail & Consumer Electronics</span>
+            <span class="section-label">Content Types:</span>
+            <ul>
+              <li>Fast-paced Reels & unboxing videos</li>
+              <li>Trend-based TikToks & educational tips</li>
+            </ul>
+            <span class="section-label">Weekly Ideas:</span>
+            <ul>
+              <li>Repair myth-busting & product promotions</li>
+              <li>Original vs fake accessories carousel</li>
+              <li>Gaming accessories showcase</li>
+            </ul>
+          </div>
+
+        </div>
+        <div class="slider-dots" id="projects-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Services</h2>
+      </div>
+      <div class="slider-wrapper">
+        <div class="slider" id="services-slider">
+          <div class="card" data-title="Content Creation"
+            data-content="Creating engaging social media content, captions, and creative ideas tailored for brand growth and audience engagement.">
+            <h3>Content Creation</h3>
+            <p>Creating engaging social media content, captions, and creative ideas tailored for brand growth and
+              audience engagement.</p>
+          </div>
+          <div class="card" data-title="Social Media Strategy"
+            data-content="Planning audience-focused social media strategies designed to increase visibility and improve communication.">
+            <h3>Social Media Strategy</h3>
+            <p>Planning audience-focused social media strategies designed to increase visibility and improve
+              communication.</p>
+          </div>
+          <div class="card" data-title="Creative Branding"
+            data-content="Helping brands communicate visually and emotionally through organized creative direction and messaging.">
+            <h3>Creative Branding</h3>
+            <p>Helping brands communicate visually and emotionally through organized creative direction and messaging.
+            </p>
+          </div>
+          <div class="card" data-title="Marketing Assistance"
+            data-content="Supporting digital marketing activities including campaign ideas, audience targeting, and engagement improvement.">
+            <h3>Marketing Assistance</h3>
+            <p>Supporting digital marketing activities including campaign ideas, audience targeting, and engagement
+              improvement.</p>
+          </div>
+        </div>
+        <div class="slider-dots" id="services-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-title">
+        <h2>Skills & Tools</h2>
+      </div>
+      <div class="slider-wrapper">
+        <div class="slider" id="skills-slider">
+          <div class="card">
+            <h3>Content & Marketing</h3>
+            <div class="skills-list">
+              <span class="skill">Content Creation</span>
+              <span class="skill">Storytelling</span>
+              <span class="skill">Copywriting</span>
+              <span class="skill">Branding</span>
+              <span class="skill">Audience Engagement</span>
+              <span class="skill">Content Strategy</span>
+              <span class="skill">Creative Strategy</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Platforms & Tools</h3>
+            <div class="skills-list">
+              <span class="skill">Canva</span>
+              <span class="skill">CapCut</span>
+              <span class="skill">Meta Business Suite</span>
+              <span class="skill">Instagram Insights</span>
+              <span class="skill">TikTok Insights</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Extra Skills</h3>
+            <div class="skills-list">
+              <span class="skill">Trend Analysis</span>
+              <span class="skill">Video Editing</span>
+              <span class="skill">Social Media Management</span>
+              <span class="skill">Audience Research</span>
+              <span class="skill">Marketing Analysis</span>
+              <span class="skill">Communication</span>
+              <span class="skill">Teamwork</span>
+              <span class="skill">Arabic</span>
+              <span class="skill">English</span>
+            </div>
+          </div>
+        </div>
+        <div class="slider-dots" id="skills-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-title">
+        <h2>Experience & Goals</h2>
+      </div>
+      <div class="slider-wrapper">
+        <div class="slider" id="experience-slider">
+          <div class="card" data-title="Professional Growth"
+            data-content="Continuously learning modern marketing strategies, content trends, audience psychology, and branding techniques to improve creative and marketing performance.">
+            <h3>Professional Growth</h3>
+            <p>Continuously learning modern marketing strategies, content trends, audience psychology, and branding
+              techniques to improve creative and marketing performance.</p>
+          </div>
+          <div class="card" data-title="Career Goals"
+            data-content="Building a strong career in digital marketing and creative strategy while helping brands grow through impactful communication and audience-focused campaigns.">
+            <h3>Career Goals</h3>
+            <p>Building a strong career in digital marketing and creative strategy while helping brands grow through
+              impactful communication and audience-focused campaigns.</p>
+          </div>
+        </div>
+        <div class="slider-dots" id="experience-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="section-title">
+          <h2>Let's Work Together</h2>
+          <p>Available for marketing collaborations, social media projects, and creative content opportunities.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:samasoliman028@gmail.com">Email Me</a>
+          <a href="https://www.linkedin.com/in/samasoliman/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://wa.me/201065801736" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Sama Soliman — All Rights Reserved</footer>
+
+  <!-- Floating Buttons -->
+  <a href="https://wa.me/201065801736" target="_blank" rel="noopener" class="whatsapp-btn" aria-label="WhatsApp">✆</a>
+  <a href="#" class="top-btn" id="topBtn" aria-label="Back to top">↑</a>
+
+  <script>
+    /* ===== Mobile Menu ===== */
+    function openMenu() {
+      document.getElementById("mobileMenu").classList.add("active");
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      document.getElementById("mobileMenu").classList.remove("active");
+      document.body.style.overflow = '';
+    }
+
+    /* ===== Top Button ===== */
+    document.getElementById("topBtn").addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* ===== Dot Indicators ===== */
+    function initDots(sliderId, dotsId, isProjectGrid) {
+      const slider = document.getElementById(sliderId);
+      const dotsContainer = document.getElementById(dotsId);
+      if (!slider || !dotsContainer) return;
+
+      const cards = isProjectGrid
+        ? slider.querySelectorAll('.project-card')
+        : slider.querySelectorAll('.card');
+
+      const count = cards.length;
+      dotsContainer.innerHTML = '';
+
+      const isMobile = window.innerWidth <= 768;
+      if (!isMobile || count <= 1) {
+        dotsContainer.style.display = 'none';
+        return;
+      }
+
+      dotsContainer.style.display = 'flex';
+
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+        dot.addEventListener('click', () => {
+          cards[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        });
+        dotsContainer.appendChild(dot);
+      }
+
+      const dots = dotsContainer.querySelectorAll('.slider-dot');
+
+      let scrollTimeout;
+      slider.addEventListener('scroll', () => {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          const scrollLeft = slider.scrollLeft;
+          const itemWidth = cards[0].offsetWidth + 14; // 14 = gap
+          const index = Math.round(scrollLeft / itemWidth);
+          const safeIndex = Math.max(0, Math.min(index, count - 1));
+          dots.forEach((d, i) => d.classList.toggle('active', i === safeIndex));
+        }, 60);
+      }, { passive: true });
+    }
+
+    function initAllDots() {
+      initDots('about-slider', 'about-dots', false);
+      initDots('services-slider', 'services-dots', false);
+      initDots('experience-slider', 'experience-dots', false);
+      initDots('projects-slider', 'projects-dots', true);
+      initDots('skills-slider', 'skills-dots', false);
+      initPortfolioDots();
+    }
+
+    function initPortfolioDots() {
+      const grid = document.querySelector('.portfolio-grid');
+      const dotsContainer = document.getElementById('portfolio-dots');
+      if (!grid || !dotsContainer) return;
+      const items = grid.querySelectorAll('.portfolio-item');
+      const count = items.length;
+      dotsContainer.innerHTML = '';
+      const isMobile = window.innerWidth <= 768;
+      if (!isMobile || count <= 1) { dotsContainer.style.display = 'none'; return; }
+      dotsContainer.style.display = 'flex';
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+        dot.addEventListener('click', () => {
+          items[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        });
+        dotsContainer.appendChild(dot);
+      }
+      const dots = dotsContainer.querySelectorAll('.slider-dot');
+      let t;
+      grid.addEventListener('scroll', () => {
+        clearTimeout(t);
+        t = setTimeout(() => {
+          const itemWidth = items[0].offsetWidth + 14;
+          const idx = Math.round(grid.scrollLeft / itemWidth);
+          const safe = Math.max(0, Math.min(idx, count - 1));
+          dots.forEach((d, i) => d.classList.toggle('active', i === safe));
+        }, 60);
+      }, { passive: true });
+    }
+
+    initAllDots();
+
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(initAllDots, 250);
+    });
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        initAllDots();
+        ensureProjectDetailsVisible();
+      }, 250);
+    });
+
+    // Helper: compute collapsed preview height — fixed small peek
+    function computeCollapsedHeight(details) {
+      return Math.min(18, details.scrollHeight);
+    }
+
+    // Close other open project detail containers when opening a new one
+    function closeOtherDetails(currentCard) {
+      const containers = document.querySelectorAll('.project-details-container');
+      containers.forEach(c => {
+        const parent = c.parentElement;
+        if (!parent || parent === currentCard) return;
+        const details = c.querySelector('.project-details');
+        const btn = c.querySelector('.read-more');
+        if (details) {
+          details.classList.remove('open');
+          details.classList.add('collapsed');
+          const h = computeCollapsedHeight(details);
+          details.style.maxHeight = details.scrollHeight > h ? h + 'px' : '';
+        }
+        if (btn) {
+          btn.innerText = 'Read more';
+          btn.style.opacity = '1';
+          btn.style.pointerEvents = 'auto';
+        }
+      });
+    }
+
+    /* ===== Popup ===== */
+    const popup = document.getElementById("popup");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupBody = document.getElementById("popupBody");
+
+    function closePopup() {
+      popup.classList.remove("active");
+      document.body.style.overflow = '';
+    }
+
+    function openPopup(title, content, isHtml) {
+      if (window.innerWidth > 768) return;
+      popupTitle.innerText = title;
+      popupBody.innerHTML = isHtml ? content : '<p>' + content + '</p>';
+      popup.classList.add("active");
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.querySelectorAll('.slider > .card').forEach(card => {
+      card.addEventListener('click', () => {
+        const title = card.dataset.title || card.querySelector('h3').innerText;
+        const content = card.dataset.content || card.querySelector('p').innerText;
+        openPopup(title, content, false);
+      });
+    });
+
+    // Projects: mobile opens popup on click; desktop shows collapsed details with "اقرأ المزيد" button
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          openPopup(card.dataset.title, card.dataset.content, true);
+        }
+      });
+    });
+
+    function createDetailsBlock(card) {
+      // always recreate to ensure correct order and content
+      removeDetailsBlock(card);
+
+      const container = document.createElement('div');
+      container.className = 'project-details-container';
+
+      const details = document.createElement('div');
+      details.className = 'project-details';
+      // prepare content and remove duplicates similar to before
+      const raw = card.dataset.content || '';
+      const tmp = document.createElement('div'); tmp.innerHTML = raw;
+      if (card.querySelector('.industry-tag')) {
+        const dup = tmp.querySelector('.industry-tag'); dup && dup.remove();
+      }
+      tmp.querySelectorAll('.section-label').forEach(lbl => {
+        const text = lbl.innerText.trim();
+        const exists = Array.from(card.querySelectorAll('.section-label')).some(e => e.innerText.trim() === text);
+        if (exists) {
+          const next = lbl.nextElementSibling; lbl.remove(); if (next && next.tagName && next.tagName.toLowerCase() === 'ul') next.remove();
+        }
+      });
+      Array.from(tmp.children).forEach(child => {
+        const text = (child.innerText || '').trim(); if (!text) return; const cardText = (card.innerText || '').trim(); if (cardText.includes(text)) child.remove();
+      });
+
+      details.innerHTML = tmp.innerHTML;
+
+      // append details to DOM first so scrollHeight is measurable
+      container.appendChild(details);
+      card.appendChild(container);
+
+      // measure actual content height and compute collapsed preview height (first section)
+      const fullH = details.scrollHeight;
+      const collapsedH = computeCollapsedHeight(details);
+
+      if (fullH <= collapsedH + 8) {
+        // content fits — show fully and don't add a button or fade
+        details.style.maxHeight = '';
+        details.classList.remove('collapsed');
+        return;
+      }
+
+      // content is long — create collapsed preview and a toggle button (show only first section)
+      details.classList.add('collapsed');
+      details.style.maxHeight = collapsedH + 'px';
+
+      const btn = document.createElement('button');
+      btn.className = 'read-more';
+      btn.type = 'button';
+      btn.innerText = 'Read more';
+
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const isOpen = details.classList.contains('open');
+        if (!isOpen) {
+          // close others first
+          closeOtherDetails(card);
+          // open: expand to full height
+          details.classList.add('open');
+          details.classList.remove('collapsed');
+          btn.innerText = 'Read less';
+          const h = details.scrollHeight;
+          details.style.maxHeight = h + 'px';
+          // keep button visible and clickable
+          btn.style.opacity = '1';
+          btn.style.pointerEvents = 'auto';
+        } else {
+          // close: collapse to first-section height
+          details.classList.remove('open');
+          details.classList.add('collapsed');
+          btn.innerText = 'Read more';
+          details.style.maxHeight = collapsedH + 'px';
+          btn.style.opacity = '1';
+          btn.style.pointerEvents = 'auto';
+        }
+      });
+
+      // append the toggle button after details so it stays at the bottom of the container
+      container.appendChild(btn);
+    }
+
+    function removeDetailsBlock(card) {
+      const c = card.querySelector('.project-details-container');
+      c && c.remove();
+    }
+
+    function ensureProjectDetailsVisible() {
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        if (window.innerWidth > 768) {
+          createDetailsBlock(card);
+        } else {
+          removeDetailsBlock(card);
+        }
+      });
+    }
+
+    ensureProjectDetailsVisible();
+
+    popup.addEventListener('click', function (e) {
+      if (e.target === popup) closePopup();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && popup.classList.contains('active')) closePopup();
+    });
+  </script>
+</body>
+
+</html>
